@@ -1,0 +1,47 @@
+'use server'
+
+import { createClient } from '@/utils/supabase/server'
+import { redirect } from 'next/navigation'
+import { ROUTES } from '@/lib/constants'
+import { headers } from 'next/headers'
+
+export async function loginWithOTP(formData: FormData) {
+    const email = formData.get('email') as string
+    const supabase = await createClient()
+
+    const origin = (await headers()).get('origin')
+
+    const { error } = await supabase.auth.signInWithOtp({
+        email,
+        options: {
+            shouldCreateUser: true,
+            emailRedirectTo: `${origin}/auth/callback`,
+        },
+    })
+
+    if (error) {
+        return redirect(`${ROUTES.login}?message=Could not authenticate user`)
+    }
+
+    return redirect(`${ROUTES.login}?message=Check email to continue sign in process`)
+}
+
+export async function loginWithGoogle() {
+    const supabase = await createClient()
+    const origin = (await headers()).get('origin')
+
+    const { data, error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+            redirectTo: `${origin}/auth/callback`,
+        },
+    })
+
+    if (error) {
+        return redirect(`${ROUTES.login}?message=Could not authenticate user`)
+    }
+
+    if (data.url) {
+        redirect(data.url)
+    }
+}

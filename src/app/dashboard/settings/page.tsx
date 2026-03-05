@@ -1,0 +1,108 @@
+import { createClient } from '@/utils/supabase/server'
+import { redirect } from 'next/navigation'
+import { ROUTES, BRAND_NAME } from '@/lib/constants'
+import { updateProfile } from './actions'
+
+export default async function SettingsPage() {
+    const supabase = await createClient()
+
+    const {
+        data: { user },
+    } = await supabase.auth.getUser()
+
+    if (!user) {
+        return redirect(ROUTES.login)
+    }
+
+    // Fetch user profile
+    const { data: profile } = await supabase
+        .from('profiles')
+        .select('*')
+        .eq('id', user.id)
+        .single()
+
+    return (
+        <div className="min-h-screen bg-background text-foreground animate-in flex flex-col items-center">
+            <nav className="w-full flex justify-center border-b border-foreground/10 h-16 bg-white/50 backdrop-blur-md sticky top-0 z-10 space-x-4">
+                <div className="w-full max-w-3xl flex justify-between items-center p-3 px-5 text-sm">
+                    <div className="font-bold text-lg text-sageGreen tracking-tight flex items-center gap-2">
+                        <img src="/logo.jpeg" alt={BRAND_NAME} className="h-10 w-auto mix-blend-multiply" />
+                    </div>
+                    <div className="flex items-center gap-4">
+                        <a href={ROUTES.dashboard} className="bg-sageGreen/10 hover:bg-sageGreen/20 text-sageGreen px-4 py-2 rounded-md transition-colors font-medium">
+                            Back to Dashboard
+                        </a>
+                    </div>
+                </div>
+            </nav>
+
+            <main className="flex-1 w-full flex flex-col gap-8 max-w-3xl p-5 mt-8 mb-12">
+                <header className="flex flex-col gap-2">
+                    <h1 className="text-3xl font-bold tracking-tight">Account Settings</h1>
+                    <p className="text-foreground/60 text-lg">Manage your NavaFit profile and personal details.</p>
+                </header>
+
+                <div className="bg-white border border-foreground/10 rounded-2xl p-8 shadow-sm">
+                    <form action={updateProfile} className="flex flex-col gap-8">
+
+                        <div className="flex flex-col sm:flex-row gap-6 items-start sm:items-center">
+                            <div className="relative h-24 w-24 rounded-full bg-sageGreen/10 border-2 border-sageGreen/20 overflow-hidden flex-shrink-0 flex items-center justify-center">
+                                {profile?.avatar_url ? (
+                                    <img src={profile.avatar_url} alt="Profile" className="h-full w-full object-cover" />
+                                ) : (
+                                    <svg className="w-10 h-10 text-sageGreen opacity-50" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                                    </svg>
+                                )}
+                            </div>
+                            <div className="flex flex-col gap-2 flex-1 w-full">
+                                <label htmlFor="avatar" className="text-sm font-semibold text-foreground/80">Profile Picture</label>
+                                <input
+                                    type="file"
+                                    name="avatar"
+                                    accept="image/*"
+                                    className="text-sm text-foreground/60 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-sageGreen/10 file:text-sageGreen hover:file:bg-sageGreen/20 transition-all cursor-pointer border border-foreground/10 rounded-lg p-2 w-full"
+                                />
+                                <p className="text-xs text-foreground/40 mt-1">Recommended size: 256x256px. Formats: JPG, PNG, WEBP.</p>
+                            </div>
+                        </div>
+
+                        <div className="border-t border-foreground/10 pt-8 flex flex-col gap-6">
+                            <div className="flex flex-col gap-2">
+                                <label htmlFor="email" className="text-sm font-semibold text-foreground/80">Email Address</label>
+                                <input
+                                    type="email"
+                                    name="email"
+                                    defaultValue={user.email}
+                                    disabled
+                                    className="px-4 py-3 rounded-md border border-foreground/10 bg-foreground/5 text-foreground/60 text-sm focus:outline-none cursor-not-allowed"
+                                />
+                                <p className="text-xs text-foreground/40">Your email address cannot be changed natively.</p>
+                            </div>
+
+                            <div className="flex flex-col gap-2">
+                                <label htmlFor="full_name" className="text-sm font-semibold text-foreground/80">Display Name</label>
+                                <input
+                                    type="text"
+                                    name="full_name"
+                                    defaultValue={profile?.full_name || ''}
+                                    placeholder="Jane Doe"
+                                    className="px-4 py-3 rounded-md border border-foreground/20 bg-background text-sm focus:ring-2 focus:ring-sageGreen focus:outline-none"
+                                />
+                            </div>
+                        </div>
+
+                        <div className="border-t border-foreground/10 pt-6 flex justify-end">
+                            <button
+                                type="submit"
+                                className="bg-sageGreen hover:bg-sageGreen/90 text-white font-medium py-2.5 px-6 rounded-md transition-colors shadow-sm"
+                            >
+                                Save Changes
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </main>
+        </div>
+    )
+}
