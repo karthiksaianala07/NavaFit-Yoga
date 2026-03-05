@@ -18,6 +18,10 @@ export default async function LoginPage({
             <div className="z-10 w-full px-8 sm:max-w-md flex flex-col gap-2 bg-white/80 p-10 rounded-2xl shadow-xl backdrop-blur-sm border border-white/50">
                 <div className="flex flex-col text-center mb-8 items-center">
                     <img src="/logo.jpeg" alt={BRAND_NAME} className="h-28 w-auto mix-blend-multiply mb-2" />
+                    <div className="flex flex-col mb-4">
+                        <span className="font-extrabold text-3xl text-sageGreen leading-none tracking-tight">NavaFit</span>
+                        <span className="font-medium text-sm text-foreground/70 leading-none tracking-widest uppercase mt-1">Yoga</span>
+                    </div>
                     <p className="text-foreground/80 font-medium mt-2">Sign in to your learning dashboard</p>
                 </div>
 

@@ -1,4 +1,5 @@
 import { BRAND_NAME, ROUTES } from '@/lib/constants'
+import { ThemeToggle } from '@/components/theme-toggle'
 
 export default function Home() {
   return (
@@ -15,7 +16,11 @@ export default function Home() {
       <nav className="w-full flex justify-center border-b border-foreground/10 h-16 bg-white/70 backdrop-blur-md fixed top-0 z-50 shadow-sm">
         <div className="w-full max-w-6xl flex justify-between items-center p-3 px-5 text-sm">
           <a href="/" className="font-bold text-lg text-sageGreen tracking-tight flex items-center gap-2">
-            <img src="/logo.jpeg" alt={BRAND_NAME} className="h-10 w-auto mix-blend-multiply" />
+            <img src="/logo.jpeg" alt={BRAND_NAME} className="h-10 w-auto mix-blend-multiply flex-shrink-0" />
+            <div className="flex flex-col">
+              <span className="font-extrabold text-xl md:text-2xl text-sageGreen leading-none tracking-tight">NavaFit</span>
+              <span className="font-medium text-[10px] md:text-xs text-foreground/70 leading-none tracking-widest uppercase mt-0.5">Yoga</span>
+            </div>
           </a>
           <div className="flex items-center gap-4">
             <a href={ROUTES.shop} className="hidden sm:inline-block text-foreground/80 hover:text-sageGreen font-medium transition-colors">
@@ -24,6 +29,7 @@ export default function Home() {
             <a href={ROUTES.login} className="bg-sageGreen hover:bg-sageGreen/90 text-white px-5 py-2 rounded-md transition-colors font-semibold shadow-sm">
               Sign In
             </a>
+            <ThemeToggle />
           </div>
         </div>
       </nav>
@@ -136,9 +142,6 @@ export default function Home() {
       {/* Footer */}
       <footer className="bg-foreground text-background py-16 px-4 border-t-4 border-sageGreen shadow-2xl z-10 relative">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
-          <div className="flex items-center gap-3 grayscale invert brightness-0 hover:grayscale-0 hover:invert-0 hover:brightness-100 transition-all duration-500">
-            <img src="/logo.jpeg" alt={BRAND_NAME} className="h-10 w-auto mix-blend-screen" />
-          </div>
 
           <div className="flex flex-col gap-1 text-background/80 text-sm">
             <span className="text-sageGreen font-semibold tracking-wider text-xs uppercase mb-1">Developed By</span>

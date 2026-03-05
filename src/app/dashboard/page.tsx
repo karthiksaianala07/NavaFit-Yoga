@@ -2,6 +2,7 @@ import { createClient } from '@/utils/supabase/server'
 import { redirect } from 'next/navigation'
 import { signOut } from './actions'
 import { ROUTES, BRAND_NAME } from '@/lib/constants'
+import { ThemeToggle } from '@/components/theme-toggle'
 
 export default async function DashboardPage() {
     const supabase = await createClient()
@@ -77,7 +78,11 @@ export default async function DashboardPage() {
             <nav className="w-full flex justify-center border-b border-foreground/10 h-16 bg-white/50 backdrop-blur-md sticky top-0 z-10 space-x-4">
                 <div className="w-full max-w-5xl flex justify-between items-center p-3 px-5 text-sm">
                     <div className="font-bold text-lg text-sageGreen tracking-tight flex items-center gap-2">
-                        <img src="/logo.jpeg" alt={BRAND_NAME} className="h-10 w-auto mix-blend-multiply" />
+                        <img src="/logo.jpeg" alt={BRAND_NAME} className="h-10 w-auto mix-blend-multiply flex-shrink-0" />
+                        <div className="flex flex-col">
+                            <span className="font-extrabold text-xl md:text-2xl text-sageGreen leading-none tracking-tight">NavaFit</span>
+                            <span className="font-medium text-[10px] md:text-xs text-foreground/70 leading-none tracking-widest uppercase mt-0.5">Yoga</span>
+                        </div>
                     </div>
                     <div className="flex items-center gap-4">
                         <a href="/dashboard/settings" className="hidden sm:flex items-center gap-2 text-foreground/70 hover:text-sageGreen transition-colors group">
@@ -95,6 +100,7 @@ export default async function DashboardPage() {
                                 Log out
                             </button>
                         </form>
+                        <ThemeToggle />
                     </div>
                 </div>
             </nav>

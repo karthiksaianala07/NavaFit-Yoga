@@ -1,5 +1,6 @@
 import { createClient } from '@/utils/supabase/server'
 import { BRAND_NAME, ROUTES, ADMIN_WHATSAPP_NUMBER } from '@/lib/constants'
+import { ThemeToggle } from '@/components/theme-toggle'
 
 export default async function ShopPage() {
     const supabase = await createClient()
@@ -25,12 +26,17 @@ export default async function ShopPage() {
             <nav className="w-full flex justify-center border-b border-foreground/10 h-16 bg-white/50 backdrop-blur-md sticky top-0 z-10">
                 <div className="w-full max-w-5xl flex justify-between items-center p-3 px-5 text-sm">
                     <a href="/" className="font-bold text-lg text-sageGreen tracking-tight flex items-center gap-2">
-                        <img src="/logo.jpeg" alt={BRAND_NAME} className="h-10 w-auto mix-blend-multiply" />
+                        <img src="/logo.jpeg" alt={BRAND_NAME} className="h-10 w-auto mix-blend-multiply flex-shrink-0" />
+                        <div className="flex flex-col">
+                            <span className="font-extrabold text-xl md:text-2xl text-sageGreen leading-none tracking-tight">NavaFit</span>
+                            <span className="font-medium text-[10px] md:text-xs text-foreground/70 leading-none tracking-widest uppercase mt-0.5">Yoga</span>
+                        </div>
                     </a>
                     <div className="flex items-center gap-4">
                         <a href={ROUTES.dashboard} className="bg-sageGreen/10 hover:bg-sageGreen/20 text-sageGreen px-4 py-2 rounded-md transition-colors font-medium">
                             My Dashboard
                         </a>
+                        <ThemeToggle />
                     </div>
                 </div>
             </nav>

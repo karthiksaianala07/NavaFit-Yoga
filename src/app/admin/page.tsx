@@ -1,6 +1,7 @@
 import { createClient } from '@/utils/supabase/server'
 import { redirect } from 'next/navigation'
 import { ROUTES, BRAND_NAME } from '@/lib/constants'
+import { ThemeToggle } from '@/components/theme-toggle'
 
 export default async function AdminAnalyticsPage() {
     const supabase = await createClient()
@@ -53,7 +54,11 @@ export default async function AdminAnalyticsPage() {
             <nav className="w-full flex justify-center border-b border-foreground/10 h-16 bg-white/50 backdrop-blur-md sticky top-0 z-10">
                 <div className="w-full max-w-5xl flex justify-between items-center p-3 px-5 text-sm">
                     <div className="font-bold text-lg text-sageGreen tracking-tight flex items-center gap-2">
-                        <img src="/logo.jpeg" alt={BRAND_NAME} className="h-10 w-auto mix-blend-multiply" />
+                        <img src="/logo.jpeg" alt={BRAND_NAME} className="h-10 w-auto mix-blend-multiply flex-shrink-0" />
+                        <div className="flex flex-col">
+                            <span className="font-extrabold text-xl md:text-2xl text-sageGreen leading-none tracking-tight">NavaFit</span>
+                            <span className="font-medium text-[10px] md:text-xs text-foreground/70 leading-none tracking-widest uppercase mt-0.5">Yoga</span>
+                        </div>
                         <span className="text-foreground/40 text-sm ml-2 font-normal hidden sm:inline">Analytics Panel</span>
                     </div>
                     <div className="flex gap-4 items-center">
@@ -63,6 +68,7 @@ export default async function AdminAnalyticsPage() {
                         <a href={ROUTES.dashboard} className="bg-sageGreen/10 text-sageGreen px-4 py-2 rounded-md hover:bg-sageGreen/20 text-xs font-semibold transition-colors">
                             Exit Admin
                         </a>
+                        <ThemeToggle />
                     </div>
                 </div>
             </nav>
