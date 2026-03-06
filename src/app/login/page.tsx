@@ -15,7 +15,7 @@ export default async function LoginPage({
                 style={{ backgroundImage: 'url("/background.jpeg")' }}
             />
 
-            <div className="z-10 w-full px-8 sm:max-w-md flex flex-col gap-2 bg-white/80 p-10 rounded-2xl shadow-xl backdrop-blur-sm border border-white/50">
+            <div className="z-10 w-full px-8 sm:max-w-md flex flex-col gap-2 bg-background/80 p-10 rounded-2xl shadow-xl backdrop-blur-sm border border-foreground/20">
                 <div className="flex flex-col text-center mb-8 items-center">
                     <img src="/logo.jpeg" alt={BRAND_NAME} className="h-28 w-auto mix-blend-multiply mb-2" />
                     <div className="flex flex-col mb-4">

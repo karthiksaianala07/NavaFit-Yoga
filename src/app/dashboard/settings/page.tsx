@@ -23,7 +23,7 @@ export default async function SettingsPage() {
 
     return (
         <div className="min-h-screen bg-background text-foreground animate-in flex flex-col items-center">
-            <nav className="w-full flex justify-center border-b border-foreground/10 h-16 bg-white/50 backdrop-blur-md sticky top-0 z-10 space-x-4">
+            <nav className="w-full flex justify-center border-b border-foreground/10 h-16 bg-background/50 backdrop-blur-md sticky top-0 z-10 space-x-4">
                 <div className="w-full max-w-3xl flex justify-between items-center p-3 px-5 text-sm">
                     <div className="font-bold text-lg text-sageGreen tracking-tight flex items-center gap-2">
                         <img src="/logo.jpeg" alt={BRAND_NAME} className="h-10 w-auto mix-blend-multiply" />
@@ -42,7 +42,7 @@ export default async function SettingsPage() {
                     <p className="text-foreground/60 text-lg">Manage your NavaFit profile and personal details.</p>
                 </header>
 
-                <div className="bg-white border border-foreground/10 rounded-2xl p-8 shadow-sm">
+                <div className="bg-card text-card-foreground border border-foreground/10 rounded-2xl p-8 shadow-sm">
                     <form action={updateProfile} className="flex flex-col gap-8">
 
                         <div className="flex flex-col sm:flex-row gap-6 items-start sm:items-center">

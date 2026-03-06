@@ -23,7 +23,7 @@ export default async function ShopPage() {
     return (
         <div className="min-h-screen bg-background text-foreground animate-in flex flex-col items-center">
             {/* Navbar */}
-            <nav className="w-full flex justify-center border-b border-foreground/10 h-16 bg-white/50 backdrop-blur-md sticky top-0 z-10">
+            <nav className="w-full flex justify-center border-b border-foreground/10 h-16 bg-background/50 backdrop-blur-md sticky top-0 z-10">
                 <div className="w-full max-w-5xl flex justify-between items-center p-3 px-5 text-sm">
                     <a href="/" className="font-bold text-lg text-sageGreen tracking-tight flex items-center gap-2">
                         <img src="/logo.jpeg" alt={BRAND_NAME} className="h-10 w-auto mix-blend-multiply flex-shrink-0" />
@@ -52,12 +52,12 @@ export default async function ShopPage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-4">
                     {courses && courses.length > 0 ? (
                         courses.map(course => (
-                            <div key={course.id} className="group border border-foreground/10 rounded-2xl overflow-hidden hover:border-sageGreen/50 hover:shadow-xl transition-all duration-300 bg-white flex flex-col cursor-pointer relative">
+                            <div key={course.id} className="group border border-foreground/10 rounded-2xl overflow-hidden hover:border-sageGreen/50 hover:shadow-xl transition-all duration-300 bg-card text-card-foreground flex flex-col cursor-pointer relative">
                                 <div className="h-48 bg-beige/40 flex items-center justify-center border-b border-foreground/5 relative overflow-hidden">
                                     <span className="text-6xl font-bold text-sageGreen/20 group-hover:scale-110 transition-transform duration-500">
                                         {course.title.substring(0, 2).toUpperCase()}
                                     </span>
-                                    <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm text-sageGreen px-3 py-1 rounded-full text-sm font-bold shadow-sm">
+                                    <div className="absolute top-4 right-4 bg-background/90 backdrop-blur-sm text-sageGreen px-3 py-1 rounded-full text-sm font-bold shadow-sm">
                                         ₹{course.price}
                                     </div>
                                 </div>

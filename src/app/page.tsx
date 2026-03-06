@@ -13,7 +13,7 @@ export default function Home() {
       <div className="fixed inset-0 z-[-2] bg-beige/30" /> {/* Slight tint behind */}
 
       {/* Navbar */}
-      <nav className="w-full flex justify-center border-b border-foreground/10 h-16 bg-white/70 backdrop-blur-md fixed top-0 z-50 shadow-sm">
+      <nav className="w-full flex justify-center border-b border-foreground/10 h-16 bg-background/70 backdrop-blur-md fixed top-0 z-50 shadow-sm">
         <div className="w-full max-w-6xl flex justify-between items-center p-3 px-5 text-sm">
           <a href="/" className="font-bold text-lg text-sageGreen tracking-tight flex items-center gap-2">
             <img src="/logo.jpeg" alt={BRAND_NAME} className="h-10 w-auto mix-blend-multiply flex-shrink-0" />
@@ -36,7 +36,7 @@ export default function Home() {
 
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
-        <div className="z-10 text-center px-4 max-w-4xl flex flex-col items-center bg-white/50 backdrop-blur-sm p-12 rounded-3xl border border-white/40 shadow-xl mx-4 my-8">
+        <div className="z-10 text-center px-4 max-w-4xl flex flex-col items-center bg-background/50 backdrop-blur-sm p-12 rounded-3xl border border-foreground/20 shadow-xl mx-4 my-8">
           <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight text-sageGreen drop-shadow-sm mb-6">
             Find Your Balance.<br />Transform Your Life.
           </h1>
@@ -47,7 +47,7 @@ export default function Home() {
             <a href={ROUTES.login} className="bg-sageGreen hover:bg-sageGreen/90 text-white px-8 py-4 rounded-full font-bold text-lg transition-all shadow-lg hover:shadow-xl hover:-translate-y-1">
               Start Your Practice
             </a>
-            <a href={ROUTES.shop} className="bg-white/90 hover:bg-white text-sageGreen border-2 border-sageGreen px-8 py-4 rounded-full font-bold text-lg transition-all shadow-md">
+            <a href={ROUTES.shop} className="bg-background/90 hover:bg-background text-sageGreen border-2 border-sageGreen px-8 py-4 rounded-full font-bold text-lg transition-all shadow-md">
               Explore Courses
             </a>
           </div>
@@ -80,7 +80,7 @@ export default function Home() {
               </li>
             </ul>
           </div>
-          <div className="relative aspect-square md:aspect-auto md:h-[600px] rounded-3xl overflow-hidden bg-white/60 backdrop-blur-sm p-8 flex items-center justify-center border-4 border-white/50 shadow-xl">
+          <div className="relative aspect-square md:aspect-auto md:h-[600px] rounded-3xl overflow-hidden bg-background/60 backdrop-blur-sm p-8 flex items-center justify-center border-4 border-foreground/10 shadow-xl">
             {/* Abstract placeholder graphic if no image is provided */}
             <div className="absolute inset-0 bg-sageGreen/10 animate-pulse"></div>
             <img src="/logo.jpeg" alt={BRAND_NAME} className="relative z-10 w-full max-w-sm mix-blend-multiply opacity-80" />
@@ -89,25 +89,25 @@ export default function Home() {
       </section>
 
       {/* Featured Benefits */}
-      <section className="py-24 bg-white/90 backdrop-blur-md px-4">
+      <section className="py-24 bg-background/90 backdrop-blur-md px-4">
         <div className="max-w-6xl mx-auto text-center">
           <h2 className="text-3xl md:text-5xl font-extrabold text-sageGreen mb-16">Why Choose NavaFit</h2>
           <div className="grid md:grid-cols-3 gap-10">
-            <div className="flex flex-col items-center bg-white p-8 rounded-3xl border border-foreground/10 shadow-lg hover:shadow-xl transition-all hover:-translate-y-2 group">
+            <div className="flex flex-col items-center bg-card text-card-foreground p-8 rounded-3xl border border-foreground/10 shadow-lg hover:shadow-xl transition-all hover:-translate-y-2 group">
               <div className="w-20 h-20 bg-lavender/20 text-lavender rounded-3xl flex items-center justify-center mb-6 group-hover:bg-lavender group-hover:text-white transition-colors">
                 <svg className="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
               </div>
               <h3 className="text-2xl font-bold mb-3 text-foreground">On-Demand Library</h3>
               <p className="text-foreground/70 leading-relaxed font-medium">Access over a hundred premium recorded classes ranging from quick 15-minute flows to deep 60-minute holds.</p>
             </div>
-            <div className="flex flex-col items-center bg-white p-8 rounded-3xl border border-foreground/10 shadow-lg hover:shadow-xl transition-all hover:-translate-y-2 group">
+            <div className="flex flex-col items-center bg-card text-card-foreground p-8 rounded-3xl border border-foreground/10 shadow-lg hover:shadow-xl transition-all hover:-translate-y-2 group">
               <div className="w-20 h-20 bg-sageGreen/20 text-sageGreen rounded-3xl flex items-center justify-center mb-6 group-hover:bg-sageGreen group-hover:text-white transition-colors">
                 <svg className="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
               </div>
               <h3 className="text-2xl font-bold mb-3 text-foreground">Live Instruction</h3>
               <p className="text-foreground/70 leading-relaxed font-medium">Join our vibrant community for weekly live sessions on Google Meet to receive real-time customized guidance.</p>
             </div>
-            <div className="flex flex-col items-center bg-white p-8 rounded-3xl border border-foreground/10 shadow-lg hover:shadow-xl transition-all hover:-translate-y-2 group">
+            <div className="flex flex-col items-center bg-card text-card-foreground p-8 rounded-3xl border border-foreground/10 shadow-lg hover:shadow-xl transition-all hover:-translate-y-2 group">
               <div className="w-20 h-20 bg-amber-500/20 text-amber-600 rounded-3xl flex items-center justify-center mb-6 group-hover:bg-amber-500 group-hover:text-white transition-colors">
                 <svg className="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
               </div>
@@ -120,7 +120,7 @@ export default function Home() {
 
       {/* Testimonial Section */}
       <section className="py-24 bg-sageGreen/10 backdrop-blur-md px-4 border-t border-white/20">
-        <div className="max-w-4xl mx-auto text-center bg-white/70 p-12 rounded-3xl shadow-xl border border-white/50">
+        <div className="max-w-4xl mx-auto text-center bg-background/70 p-12 rounded-3xl shadow-xl border border-foreground/20">
           <div className="text-sageGreen mb-6">
             <svg className="w-16 h-16 mx-auto opacity-80" fill="currentColor" viewBox="0 0 32 32"><path d="M9.352 4C4.456 7.456 1 13.12 1 19.36c0 5.088 3.072 8.064 6.624 8.064 3.36 0 5.856-2.688 5.856-5.856 0-3.168-2.208-5.472-5.088-5.472-.576 0-1.344.096-1.536.192.48-3.264 3.552-7.104 6.624-9.024L9.352 4zm16.512 0c-4.8 3.456-8.256 9.12-8.256 15.36 0 5.088 3.072 8.064 6.624 8.064 3.264 0 5.856-2.688 5.856-5.856 0-3.168-2.304-5.472-5.184-5.472-.576 0-1.248.096-1.44.192.48-3.264 3.456-7.104 6.528-9.024L25.864 4z" /></svg>
           </div>

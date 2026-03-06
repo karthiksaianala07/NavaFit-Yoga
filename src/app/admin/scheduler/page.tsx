@@ -40,7 +40,7 @@ export default async function AdminSchedulerPage({
 
     return (
         <div className="min-h-screen bg-background text-foreground animate-in flex flex-col items-center">
-            <nav className="w-full flex justify-center border-b border-foreground/10 h-16 bg-white/50 backdrop-blur-md sticky top-0 z-10">
+            <nav className="w-full flex justify-center border-b border-foreground/10 h-16 bg-background/50 backdrop-blur-md sticky top-0 z-10">
                 <div className="w-full max-w-3xl flex justify-between items-center p-3 px-5 text-sm">
                     <div className="font-bold text-lg text-sageGreen tracking-tight flex items-center gap-2">
                         <img src="/logo.jpeg" alt={BRAND_NAME} className="h-10 w-auto mix-blend-multiply flex-shrink-0" />
@@ -71,7 +71,7 @@ export default async function AdminSchedulerPage({
                     </div>
                 )}
 
-                <form className="bg-white border border-foreground/10 p-6 rounded-xl flex flex-col gap-5 shadow-sm">
+                <form className="bg-card text-card-foreground border border-foreground/10 p-6 rounded-xl flex flex-col gap-5 shadow-sm">
 
                     <div className="flex flex-col gap-1.5 gap-y-2">
                         <label htmlFor="course_id" className="text-sm font-semibold">Course</label>

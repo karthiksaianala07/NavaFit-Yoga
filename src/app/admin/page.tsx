@@ -51,7 +51,7 @@ export default async function AdminAnalyticsPage() {
 
     return (
         <div className="min-h-screen bg-background text-foreground animate-in flex flex-col items-center">
-            <nav className="w-full flex justify-center border-b border-foreground/10 h-16 bg-white/50 backdrop-blur-md sticky top-0 z-10">
+            <nav className="w-full flex justify-center border-b border-foreground/10 h-16 bg-background/50 backdrop-blur-md sticky top-0 z-10">
                 <div className="w-full max-w-5xl flex justify-between items-center p-3 px-5 text-sm">
                     <div className="font-bold text-lg text-sageGreen tracking-tight flex items-center gap-2">
                         <img src="/logo.jpeg" alt={BRAND_NAME} className="h-10 w-auto mix-blend-multiply flex-shrink-0" />
@@ -81,25 +81,25 @@ export default async function AdminAnalyticsPage() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                     {/* Card 1 */}
-                    <div className="bg-white border border-foreground/10 rounded-2xl p-6 shadow-sm flex flex-col gap-2">
+                    <div className="bg-card text-card-foreground border border-foreground/10 rounded-2xl p-6 shadow-sm flex flex-col gap-2">
                         <div className="text-foreground/50 text-sm font-medium uppercase tracking-wider">Total Students</div>
                         <div className="text-4xl font-extrabold text-sageGreen">{studentCount || 0}</div>
                     </div>
 
                     {/* Card 2 */}
-                    <div className="bg-white border border-foreground/10 rounded-2xl p-6 shadow-sm flex flex-col gap-2">
+                    <div className="bg-card text-card-foreground border border-foreground/10 rounded-2xl p-6 shadow-sm flex flex-col gap-2">
                         <div className="text-foreground/50 text-sm font-medium uppercase tracking-wider">Active Enrollments</div>
                         <div className="text-4xl font-extrabold text-foreground">{enrollmentCount || 0}</div>
                     </div>
 
                     {/* Card 3 */}
-                    <div className="bg-white border border-foreground/10 rounded-2xl p-6 shadow-sm flex flex-col gap-2">
+                    <div className="bg-card text-card-foreground border border-foreground/10 rounded-2xl p-6 shadow-sm flex flex-col gap-2">
                         <div className="text-foreground/50 text-sm font-medium uppercase tracking-wider">Certificates Issued</div>
                         <div className="text-4xl font-extrabold text-yellow-600">{certificateCount || 0}</div>
                     </div>
 
                     {/* Card 4 */}
-                    <div className="bg-white border border-foreground/10 rounded-2xl p-6 shadow-sm flex flex-col gap-2">
+                    <div className="bg-card text-card-foreground border border-foreground/10 rounded-2xl p-6 shadow-sm flex flex-col gap-2">
                         <div className="text-foreground/50 text-sm font-medium uppercase tracking-wider">Sessions Hosted</div>
                         <div className="text-4xl font-extrabold text-lavender drop-shadow-sm">{sessionCount || 0}</div>
                     </div>

@@ -75,7 +75,7 @@ export default async function DashboardPage() {
 
     return (
         <div className="min-h-screen bg-background text-foreground animate-in flex flex-col items-center">
-            <nav className="w-full flex justify-center border-b border-foreground/10 h-16 bg-white/50 backdrop-blur-md sticky top-0 z-10 space-x-4">
+            <nav className="w-full flex justify-center border-b border-foreground/10 h-16 bg-background/50 backdrop-blur-md sticky top-0 z-10 space-x-4">
                 <div className="w-full max-w-5xl flex justify-between items-center p-3 px-5 text-sm">
                     <div className="font-bold text-lg text-sageGreen tracking-tight flex items-center gap-2">
                         <img src="/logo.jpeg" alt={BRAND_NAME} className="h-10 w-auto mix-blend-multiply flex-shrink-0" />
@@ -123,7 +123,7 @@ export default async function DashboardPage() {
                     {enrollments && enrollments.length > 0 ? (
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                             {enrollments.map((enr, idx) => (
-                                <div key={idx} className="group border border-foreground/10 rounded-xl overflow-hidden hover:border-sageGreen/50 hover:shadow-lg transition-all bg-white flex flex-col cursor-pointer">
+                                <div key={idx} className="group border border-foreground/10 rounded-xl overflow-hidden hover:border-sageGreen/50 hover:shadow-lg transition-all bg-card text-card-foreground flex flex-col cursor-pointer">
                                     <div className="h-32 bg-beige/30 flex items-center justify-center border-b border-foreground/5 relative overflow-hidden">
                                         <span className="text-4xl font-bold text-sageGreen/20 group-hover:scale-110 transition-transform duration-500">{(enr.courses as any)?.title?.substring(0, 2).toUpperCase()}</span>
                                     </div>
@@ -167,7 +167,7 @@ export default async function DashboardPage() {
                         </h2>
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                             {certificates.map(cert => (
-                                <div key={cert.id} className="border border-foreground/10 p-5 rounded-xl bg-white shadow-sm flex flex-col gap-4 border-l-4 border-l-yellow-500">
+                                <div key={cert.id} className="border border-foreground/10 p-5 rounded-xl bg-card text-card-foreground shadow-sm flex flex-col gap-4 border-l-4 border-l-yellow-500">
                                     <div>
                                         <h3 className="font-semibold text-lg">{(cert.courses as any)?.title}</h3>
                                         <p className="text-xs text-foreground/60 mt-1">Issued: {new Date(cert.issued_at).toLocaleDateString()}</p>
@@ -199,7 +199,7 @@ export default async function DashboardPage() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         {upcomingLiveClasses.length > 0 ? (
                             upcomingLiveClasses.map(session => (
-                                <div key={session.id} className="border border-foreground/10 p-5 rounded-xl bg-white shadow-sm flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center">
+                                <div key={session.id} className="border border-foreground/10 p-5 rounded-xl bg-card text-card-foreground shadow-sm flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center">
                                     <div>
                                         <h3 className="font-semibold">{session.title}</h3>
                                         <p className="text-sm text-foreground/60 mt-1">
@@ -243,7 +243,7 @@ export default async function DashboardPage() {
                                     <div key={session.id} className="group flex flex-col">
                                         <a href={session.video_url} target="_blank" rel="noreferrer" className="block relative">
                                             <div className="bg-foreground/5 aspect-video rounded-lg relative overflow-hidden mb-3 group-hover:ring-2 ring-sageGreen transition-all flex items-center justify-center">
-                                                <div className="w-12 h-12 rounded-full bg-white/80 flex items-center justify-center text-sageGreen backdrop-blur-sm group-hover:scale-110 transition-transform">
+                                                <div className="w-12 h-12 rounded-full bg-background/80 flex items-center justify-center text-sageGreen backdrop-blur-sm group-hover:scale-110 transition-transform">
                                                     <svg className="w-6 h-6 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
                                                 </div>
                                             </div>
