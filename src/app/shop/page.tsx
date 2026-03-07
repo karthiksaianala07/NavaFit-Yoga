@@ -21,7 +21,18 @@ export default async function ShopPage() {
         .order('created_at', { ascending: false })
 
     return (
-        <div className="min-h-screen bg-background text-foreground animate-in flex flex-col items-center">
+        <div className="min-h-screen bg-background text-foreground animate-in flex flex-col items-center relative">
+            {/* Back to Home Button */}
+            <a
+                href="/"
+                className="absolute top-4 left-4 z-50 flex items-center gap-2 text-xs font-medium text-foreground/70 hover:text-foreground transition-all bg-background/60 hover:bg-background/90 px-3 py-1.5 rounded-full backdrop-blur-md border border-foreground/10 shadow-sm"
+            >
+                <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="m15 18-6-6 6-6" />
+                </svg>
+                Back to Home
+            </a>
+
             {/* Navbar */}
             <nav className="w-full flex justify-center border-b border-foreground/10 h-16 bg-background/50 backdrop-blur-md sticky top-0 z-10">
                 <div className="w-full max-w-5xl flex justify-between items-center p-3 px-5 text-sm">
