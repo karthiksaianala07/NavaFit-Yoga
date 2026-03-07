@@ -1,6 +1,6 @@
 import { createClient } from '@/utils/supabase/server'
 import { redirect } from 'next/navigation'
-import { ROUTES, BRAND_NAME } from '@/lib/constants'
+import { ROUTES, BRAND_NAME, ADMIN_EMAILS } from '@/lib/constants'
 import { createClassSession } from './actions'
 import Link from 'next/link'
 
@@ -19,14 +19,7 @@ export default async function AdminSchedulerPage({
         return redirect(ROUTES.login)
     }
 
-    // Fetch admin profile
-    const { data: profile } = await supabase
-        .from('profiles')
-        .select('role')
-        .eq('id', user.id)
-        .single()
-
-    if (profile?.role !== 'admin') {
+    if (!user.email || !ADMIN_EMAILS.includes(user.email.toLowerCase())) {
         return redirect(ROUTES.dashboard)
     }
 

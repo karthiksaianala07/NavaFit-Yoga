@@ -1,7 +1,7 @@
 import { createClient } from '@/utils/supabase/server'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
-import { BRAND_NAME, ROUTES } from '@/lib/constants'
+import { BRAND_NAME, ROUTES, ADMIN_EMAILS } from '@/lib/constants'
 
 export default async function AdminAnalyticsPage() {
     const supabase = await createClient()
@@ -14,14 +14,7 @@ export default async function AdminAnalyticsPage() {
         return redirect(ROUTES.login)
     }
 
-    // Fetch admin profile
-    const { data: profile } = await supabase
-        .from('profiles')
-        .select('role')
-        .eq('id', user.id)
-        .single()
-
-    if (profile?.role !== 'admin') {
+    if (!user.email || !ADMIN_EMAILS.includes(user.email.toLowerCase())) {
         return redirect(ROUTES.dashboard)
     }
 
