@@ -17,7 +17,7 @@ export async function loginWithOTP(formData: FormData) {
     })
 
     if (error) {
-        return redirect(`${ROUTES.login}?message=Could not authenticate user`)
+        return redirect(`${ROUTES.login}?message=${encodeURIComponent(error.message || 'Could not send verification code')}`)
     }
 
     return redirect(`${ROUTES.login}?email=${encodeURIComponent(email)}&verify=true`)
