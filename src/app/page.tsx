@@ -1,7 +1,11 @@
 import { BRAND_NAME, ROUTES } from '@/lib/constants'
 import Link from 'next/link'
+import { createClient } from '@/utils/supabase/server'
 
-export default function Home() {
+export default async function Home() {
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+
   return (
     <div className="min-h-screen text-foreground animate-in flex flex-col relative">
 
@@ -25,9 +29,16 @@ export default function Home() {
           <div className="flex items-center gap-4">
             <Link href={ROUTES.shop} className="text-sm font-medium text-foreground/80 hover:text-foreground transition-colors mr-2">
               Pricing
-            </Link> <a href={ROUTES.login} className="bg-sageGreen hover:bg-sageGreen/90 text-white px-5 py-2 rounded-md transition-colors font-semibold shadow-sm">
-              Sign In
-            </a>
+            </Link>
+            {user ? (
+              <a href={ROUTES.dashboard} className="bg-sageGreen hover:bg-sageGreen/90 text-white px-5 py-2 rounded-md transition-colors font-semibold shadow-sm">
+                Dashboard
+              </a>
+            ) : (
+              <a href={ROUTES.login} className="bg-sageGreen hover:bg-sageGreen/90 text-white px-5 py-2 rounded-md transition-colors font-semibold shadow-sm">
+                Sign In
+              </a>
+            )}
           </div>
         </div>
       </nav>
@@ -42,9 +53,15 @@ export default function Home() {
             Join NavaFit Yoga and discover a sanctuary for your mind, body, and soul. Stream premium classes anywhere, anytime.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 w-full justify-center">
-            <a href={ROUTES.login} className="bg-sageGreen hover:bg-sageGreen/90 text-white px-8 py-4 rounded-full font-bold text-lg transition-all shadow-lg hover:shadow-xl hover:-translate-y-1">
-              Start Your Practice
-            </a>
+            {user ? (
+              <a href={ROUTES.dashboard} className="bg-sageGreen hover:bg-sageGreen/90 text-white px-8 py-4 rounded-full font-bold text-lg transition-all shadow-lg hover:shadow-xl hover:-translate-y-1">
+                Continue Practice
+              </a>
+            ) : (
+              <a href={ROUTES.login} className="bg-sageGreen hover:bg-sageGreen/90 text-white px-8 py-4 rounded-full font-bold text-lg transition-all shadow-lg hover:shadow-xl hover:-translate-y-1">
+                Start Your Practice
+              </a>
+            )}
             <a href={ROUTES.shop} className="bg-background/90 hover:bg-background text-sageGreen border-2 border-sageGreen px-8 py-4 rounded-full font-bold text-lg transition-all shadow-md">
               Explore Courses
             </a>
