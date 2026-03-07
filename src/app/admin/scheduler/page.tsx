@@ -55,6 +55,9 @@ export default async function AdminSchedulerPage({
                         <span className="text-foreground/40 text-sm ml-2 font-normal hidden sm:inline">Admin Panel</span>
                     </div>
                     <div className="flex items-center gap-4">
+                        <Link href="/admin/enrollments" className="text-sm font-medium text-foreground/80 hover:text-foreground transition-colors hidden sm:block">
+                            Enrollments
+                        </Link>
                         <Link href="/admin/courses" className="text-sm font-medium text-foreground/80 hover:text-foreground transition-colors">
                             Courses
                         </Link>
