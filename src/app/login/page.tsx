@@ -73,7 +73,7 @@ export default async function LoginPage(props: {
                     ) : (
                         <>
                             <div className="mb-4 text-center text-sm text-foreground/80">
-                                We sent a 6-digit code to <strong>{emailParam}</strong>
+                                We sent a secure code to <strong>{emailParam}</strong>
                             </div>
 
                             <input type="hidden" name="email" value={emailParam} />
@@ -84,8 +84,8 @@ export default async function LoginPage(props: {
                             <input
                                 className="rounded-md px-4 py-3 bg-inherit border border-foreground/20 mb-6 text-sm focus:outline-none focus:ring-2 focus:ring-sageGreen focus:border-transparent transition-all tracking-[0.5em] text-center font-bold text-lg"
                                 name="token"
-                                placeholder="------"
-                                maxLength={6}
+                                placeholder="--------"
+                                maxLength={8}
                                 required
                             />
 
