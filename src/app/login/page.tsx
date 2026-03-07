@@ -91,17 +91,25 @@ export default async function LoginPage(props: {
 
                             <button
                                 formAction={verifyOTP}
-                                className="bg-sageGreen hover:bg-sageGreen/90 text-white rounded-md px-4 py-3 text-sm font-medium transition-colors mb-2"
+                                className="bg-sageGreen hover:bg-sageGreen/90 text-white rounded-md px-4 py-3 text-sm font-medium transition-colors mb-4"
                             >
                                 Verify & Sign In
                             </button>
 
-                            <a
-                                href="/login"
-                                className="text-center text-sm text-sageGreen hover:text-sageGreen/80 transition-colors"
-                            >
-                                Use a different email
-                            </a>
+                            <div className="flex flex-col gap-2">
+                                <button
+                                    formAction={loginWithOTP}
+                                    className="text-center text-sm font-medium text-foreground/70 hover:text-foreground transition-colors"
+                                >
+                                    Resend Code
+                                </button>
+                                <a
+                                    href="/login"
+                                    className="text-center text-sm text-sageGreen hover:text-sageGreen/80 transition-colors"
+                                >
+                                    Use a different email
+                                </a>
+                            </div>
                         </>
                     )}
 

@@ -30,12 +30,12 @@ export async function verifyOTP(formData: FormData) {
 
     const { error } = await supabase.auth.verifyOtp({
         email,
-        token,
+        token: token.trim(),
         type: 'email',
     })
 
     if (error) {
-        return redirect(`${ROUTES.login}?email=${encodeURIComponent(email)}&verify=true&message=Invalid OTP. Please try again.`)
+        return redirect(`${ROUTES.login}?email=${encodeURIComponent(email)}&verify=true&message=${encodeURIComponent(error.message || 'Invalid OTP. Please try again.')}`)
     }
 
     return redirect(ROUTES.dashboard)
