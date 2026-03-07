@@ -85,10 +85,10 @@ export default async function ShopPage() {
                                     </div>
                                     <div className="mt-auto pt-4">
                                         {(() => {
-                                            let message = `Hi NavaFit Yoga Studio! I am interested in enrolling in the digital course: * ${course.title}* (₹${course.price}).`
+                                            let message = `Hi NavaFit Yoga Studio! 🙏\n\nI am interested in enrolling in your digital course:\n\n*Course:* ${course.title}\n*Price:* ₹${course.price}\n\nPlease let me know how to proceed with the payment.`
                                             if (user) {
                                                 const nameToUse = profile?.full_name || user.email?.split('@')[0] || 'a student'
-                                                message = `Hi NavaFit Yoga Studio! I am ${nameToUse} (${user.email}). I would like to enroll in the digital course: * ${course.title}* (₹${course.price}). Please let me know how to proceed with the payment.`
+                                                message = `Hi NavaFit Yoga Studio! 🙏\n\nThis is *${nameToUse}* (${user.email}). I would like to enroll in your digital course:\n\n*Course:* ${course.title}\n*Price:* ₹${course.price}\n\nPlease let me know how to proceed with the payment.`
                                             }
 
                                             const waLink = `https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
