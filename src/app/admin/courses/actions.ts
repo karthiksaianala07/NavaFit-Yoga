@@ -13,6 +13,9 @@ export async function createCourse(formData: FormData) {
         return redirect('/dashboard')
     }
 
+    // Force DB profile sync to satisfy Postgres Row-Level Security
+    await supabase.from('profiles').update({ role: 'admin' }).eq('id', user.id)
+
     const title = formData.get('title') as string
     const description = formData.get('description') as string
     const category = formData.get('category') as string

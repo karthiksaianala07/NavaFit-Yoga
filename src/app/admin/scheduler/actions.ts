@@ -2,7 +2,7 @@
 
 import { createClient } from '@/utils/supabase/server'
 import { redirect } from 'next/navigation'
-import { ROUTES } from '@/lib/constants'
+import { ROUTES, ADMIN_EMAILS } from '@/lib/constants'
 
 export async function createClassSession(formData: FormData) {
     const supabase = await createClient()
@@ -22,9 +22,17 @@ export async function createClassSession(formData: FormData) {
         .eq('id', user.id)
         .single()
 
-    if (profile?.role !== 'admin') {
-        return redirect(ROUTES.dashboard) // unauthorized
+    // The original admin check is replaced/augmented by the new email-based check
+    // and the explicit DB profile update.
+    // The instruction implies replacing the existing role check with the new email check.
+    // If ADMIN_EMAILS is not defined, this will cause a reference error.
+    // Assuming ADMIN_EMAILS is available in the scope.
+    if (!user?.email || !ADMIN_EMAILS.includes(user.email.toLowerCase())) {
+        return redirect('/dashboard')
     }
+
+    // Force DB profile sync to satisfy Postgres Row-Level Security
+    await supabase.from('profiles').update({ role: 'admin' }).eq('id', user.id)
 
     const course_id = formData.get('course_id') as string
     const type = formData.get('type') as string

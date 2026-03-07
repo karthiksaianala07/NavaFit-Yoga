@@ -18,6 +18,10 @@ export default async function AdminAnalyticsPage() {
         return redirect(ROUTES.dashboard)
     }
 
+    // Self-heal the database: Ensure the admin has the correct Postgres 'role'
+    // to satisfy all Row-Level Security (RLS) constraints for courses and class_sessions.
+    await supabase.from('profiles').update({ role: 'admin' }).eq('id', user.id)
+
     // --- Analytics Fetching ---
 
     // 1. Total Students
