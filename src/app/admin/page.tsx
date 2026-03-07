@@ -66,6 +66,9 @@ export default async function AdminAnalyticsPage() {
                         <span className="text-foreground/40 text-sm ml-2 font-normal hidden sm:inline">Analytics Panel</span>
                     </div>
                     <div className="flex gap-4 items-center">
+                        <Link href="/admin/courses" className="text-sm font-medium text-sageGreen hover:text-sageGreen/80 transition-colors bg-sageGreen/10 px-4 py-2 rounded-full border border-sageGreen/20">
+                            Courses
+                        </Link>
                         <Link href="/admin/scheduler" className="text-sm font-medium text-sageGreen hover:text-sageGreen/80 transition-colors bg-sageGreen/10 px-4 py-2 rounded-full border border-sageGreen/20">
                             Scheduler
                         </Link>
@@ -107,10 +110,15 @@ export default async function AdminAnalyticsPage() {
 
                 <section className="bg-beige/20 border border-foreground/10 rounded-2xl p-8 mt-4 text-center">
                     <h3 className="text-xl font-semibold mb-2">Quick Actions</h3>
-                    <p className="text-foreground/60 mb-6">Need to schedule a new live class or upload a recorded video?</p>
-                    <a href="/admin/scheduler" className="bg-sageGreen text-white px-6 py-3 rounded-lg font-medium shadow-md hover:bg-sageGreen/90 transition-all inline-block">
-                        Go to Class Scheduler
-                    </a>
+                    <p className="text-foreground/60 mb-6">Need to schedule a new live class or publish a new course to the shop?</p>
+                    <div className="flex flex-col sm:flex-row gap-4 items-center justify-center">
+                        <a href="/admin/courses" className="bg-background text-sageGreen border-2 border-sageGreen px-6 py-3 rounded-lg font-medium shadow-sm hover:bg-sageGreen/5 transition-all w-full sm:w-auto">
+                            Add New Course
+                        </a>
+                        <a href="/admin/scheduler" className="bg-sageGreen text-white px-6 py-3 rounded-lg font-medium shadow-md hover:bg-sageGreen/90 transition-all w-full sm:w-auto">
+                            Go to Class Scheduler
+                        </a>
+                    </div>
                 </section>
             </main>
         </div>
