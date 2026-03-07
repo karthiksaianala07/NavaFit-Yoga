@@ -16,6 +16,17 @@ export default async function LoginPage(props: {
                 style={{ backgroundImage: 'url("/background.jpeg")' }}
             />
 
+            {/* Back to Home Button */}
+            <a
+                href="/"
+                className="absolute top-6 left-6 md:top-8 md:left-8 z-20 flex items-center gap-2 text-sm font-medium text-foreground/80 hover:text-foreground transition-all bg-background/40 hover:bg-background/80 px-4 py-2 rounded-full backdrop-blur-md border border-foreground/10"
+            >
+                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="m15 18-6-6 6-6" />
+                </svg>
+                Back to Home
+            </a>
+
             <div className="z-10 w-full px-8 sm:max-w-md flex flex-col gap-2 bg-background/80 p-10 rounded-2xl shadow-xl backdrop-blur-sm border border-foreground/20">
                 <div className="flex flex-col text-center mb-8 items-center">
                     <img src="/logo.jpeg" alt={BRAND_NAME} className="h-28 w-auto mix-blend-multiply mb-2" />
