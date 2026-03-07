@@ -9,13 +9,10 @@ export async function loginWithOTP(formData: FormData) {
     const email = formData.get('email') as string
     const supabase = await createClient()
 
-    const origin = (await headers()).get('origin')
-
     const { error } = await supabase.auth.signInWithOtp({
         email,
         options: {
             shouldCreateUser: true,
-            emailRedirectTo: `${origin}/auth/callback`,
         },
     })
 
@@ -23,7 +20,25 @@ export async function loginWithOTP(formData: FormData) {
         return redirect(`${ROUTES.login}?message=Could not authenticate user`)
     }
 
-    return redirect(`${ROUTES.login}?message=Check email to continue sign in process`)
+    return redirect(`${ROUTES.login}?email=${encodeURIComponent(email)}&verify=true`)
+}
+
+export async function verifyOTP(formData: FormData) {
+    const email = formData.get('email') as string
+    const token = formData.get('token') as string
+    const supabase = await createClient()
+
+    const { error } = await supabase.auth.verifyOtp({
+        email,
+        token,
+        type: 'email',
+    })
+
+    if (error) {
+        return redirect(`${ROUTES.login}?email=${encodeURIComponent(email)}&verify=true&message=Invalid OTP. Please try again.`)
+    }
+
+    return redirect(ROUTES.dashboard)
 }
 
 export async function loginWithGoogle() {
