@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/utils/supabase/server'
-import { ROUTES } from '@/lib/constants'
+import { ROUTES, ADMIN_EMAILS } from '@/lib/constants'
 
 export async function GET(request: Request) {
     const { searchParams, origin } = new URL(request.url)
@@ -10,17 +10,25 @@ export async function GET(request: Request) {
 
     if (code) {
         const supabase = await createClient()
-        const { error } = await supabase.auth.exchangeCodeForSession(code)
+        const { error, data } = await supabase.auth.exchangeCodeForSession(code)
+
         if (!error) {
+            let redirectTarget = next;
+
+            // Check if user is an admin
+            if (data?.user?.email && ADMIN_EMAILS.includes(data.user.email.toLowerCase())) {
+                redirectTarget = ROUTES.admin;
+            }
+
             const forwardedHost = request.headers.get('x-forwarded-host')
             const isLocalEnv = process.env.NODE_ENV === 'development'
             if (isLocalEnv) {
                 // we can be sure that there is no load balancer in between, so no need to watch for X-Forwarded-Host
-                return NextResponse.redirect(`${origin}${next}`)
+                return NextResponse.redirect(`${origin}${redirectTarget}`)
             } else if (forwardedHost) {
-                return NextResponse.redirect(`https://${forwardedHost}${next}`)
+                return NextResponse.redirect(`https://${forwardedHost}${redirectTarget}`)
             } else {
-                return NextResponse.redirect(`${origin}${next}`)
+                return NextResponse.redirect(`${origin}${redirectTarget}`)
             }
         }
     }

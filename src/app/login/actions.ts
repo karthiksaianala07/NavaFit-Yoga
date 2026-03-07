@@ -2,7 +2,7 @@
 
 import { createClient } from '@/utils/supabase/server'
 import { redirect } from 'next/navigation'
-import { ROUTES } from '@/lib/constants'
+import { ROUTES, ADMIN_EMAILS } from '@/lib/constants'
 import { headers } from 'next/headers'
 
 export async function loginWithOTP(formData: FormData) {
@@ -36,6 +36,10 @@ export async function verifyOTP(formData: FormData) {
 
     if (error) {
         return redirect(`${ROUTES.login}?email=${encodeURIComponent(email)}&verify=true&message=${encodeURIComponent(error.message || 'Invalid OTP. Please try again.')}`)
+    }
+
+    if (ADMIN_EMAILS.includes(email.toLowerCase())) {
+        return redirect(ROUTES.admin)
     }
 
     return redirect(ROUTES.dashboard)

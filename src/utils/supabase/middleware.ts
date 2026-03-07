@@ -1,6 +1,6 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
-import { ROUTES } from '@/lib/constants'
+import { ROUTES, ADMIN_EMAILS } from '@/lib/constants'
 
 export async function updateSession(request: NextRequest) {
     let supabaseResponse = NextResponse.next({
@@ -34,17 +34,33 @@ export async function updateSession(request: NextRequest) {
         data: { user },
     } = await supabase.auth.getUser()
 
-    if (!user && request.nextUrl.pathname.startsWith(ROUTES.dashboard)) {
+    if (!user && (request.nextUrl.pathname.startsWith(ROUTES.dashboard) || request.nextUrl.pathname.startsWith(ROUTES.admin))) {
         // no user, potentially respond by redirecting the user to the login page
         const url = request.nextUrl.clone()
         url.pathname = ROUTES.login
         return NextResponse.redirect(url)
     }
 
-    // Redirect to dashboard if logged in and trying to access login
-    if (user && request.nextUrl.pathname === ROUTES.login) {
+    const isAdmin = user?.email ? ADMIN_EMAILS.includes(user.email.toLowerCase()) : false;
+
+    // Redirect admins away from user dashboard into admin panel
+    if (isAdmin && request.nextUrl.pathname.startsWith(ROUTES.dashboard)) {
+        const url = request.nextUrl.clone()
+        url.pathname = ROUTES.admin
+        return NextResponse.redirect(url)
+    }
+
+    // Redirect standard users away from admin panel into user dashboard
+    if (!isAdmin && user && request.nextUrl.pathname.startsWith(ROUTES.admin)) {
         const url = request.nextUrl.clone()
         url.pathname = ROUTES.dashboard
+        return NextResponse.redirect(url)
+    }
+
+    // Redirect to proper destination if logged in and trying to access login
+    if (user && request.nextUrl.pathname === ROUTES.login) {
+        const url = request.nextUrl.clone()
+        url.pathname = isAdmin ? ROUTES.admin : ROUTES.dashboard
         return NextResponse.redirect(url)
     }
 

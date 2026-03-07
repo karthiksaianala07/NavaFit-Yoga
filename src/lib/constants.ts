@@ -12,7 +12,10 @@ export const ROUTES = {
   login: '/login',
   dashboard: '/dashboard',
   shop: '/shop',
+  admin: '/admin',
 };
+
+export const ADMIN_EMAILS = ['yoganavafit@gmail.com'];
 
 // Provide a placeholder number for the admin. Do not include the '+' sign, just the country code and number.
 export const ADMIN_WHATSAPP_NUMBER = '919290835180';
