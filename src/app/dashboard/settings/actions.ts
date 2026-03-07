@@ -44,16 +44,23 @@ export async function updateProfile(formData: FormData) {
         avatar_url = publicUrl
     }
 
-    // Update the profile table
-    const updateData: { full_name?: string, avatar_url?: string } = {}
-    if (fullName) updateData.full_name = fullName
-    if (avatar_url) updateData.avatar_url = avatar_url
+    // Update the profile table using upsert to ensure the row is created if it doesn't exist
+    const updateData: { id: string, full_name?: string, avatar_url?: string } = { id: user.id }
+    let hasChanges = false;
 
-    if (Object.keys(updateData).length > 0) {
+    if (fullName) {
+        updateData.full_name = fullName
+        hasChanges = true
+    }
+    if (avatar_url) {
+        updateData.avatar_url = avatar_url
+        hasChanges = true
+    }
+
+    if (hasChanges) {
         const { error: updateError } = await supabase
             .from('profiles')
-            .update(updateData)
-            .eq('id', user.id)
+            .upsert(updateData)
 
         if (updateError) {
             console.error('Profile update error:', updateError)
