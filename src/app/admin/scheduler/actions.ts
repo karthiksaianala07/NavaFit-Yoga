@@ -32,7 +32,7 @@ export async function createClassSession(formData: FormData) {
     }
 
     // Force DB profile sync to satisfy Postgres Row-Level Security
-    await supabase.from('profiles').update({ role: 'admin' }).eq('id', user.id)
+    await supabase.from('profiles').upsert({ id: user.id, role: 'admin' })
 
     const course_id = formData.get('course_id') as string
     const type = formData.get('type') as string

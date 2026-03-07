@@ -20,7 +20,7 @@ export default async function AdminAnalyticsPage() {
 
     // Self-heal the database: Ensure the admin has the correct Postgres 'role'
     // to satisfy all Row-Level Security (RLS) constraints for courses and class_sessions.
-    await supabase.from('profiles').update({ role: 'admin' }).eq('id', user.id)
+    await supabase.from('profiles').upsert({ id: user.id, role: 'admin' })
 
     // --- Analytics Fetching ---
 
