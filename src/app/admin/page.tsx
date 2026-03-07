@@ -1,7 +1,7 @@
 import { createClient } from '@/utils/supabase/server'
 import { redirect } from 'next/navigation'
-import { ROUTES, BRAND_NAME } from '@/lib/constants'
-import { ThemeToggle } from '@/components/theme-toggle'
+import Link from 'next/link'
+import { BRAND_NAME, ROUTES } from '@/lib/constants'
 
 export default async function AdminAnalyticsPage() {
     const supabase = await createClient()
@@ -62,13 +62,9 @@ export default async function AdminAnalyticsPage() {
                         <span className="text-foreground/40 text-sm ml-2 font-normal hidden sm:inline">Analytics Panel</span>
                     </div>
                     <div className="flex gap-4 items-center">
-                        <a href="/admin/scheduler" className="text-foreground/70 hover:text-sageGreen text-sm font-medium transition-colors">
-                            Class Scheduler
-                        </a>
-                        <a href={ROUTES.dashboard} className="bg-sageGreen/10 text-sageGreen px-4 py-2 rounded-md hover:bg-sageGreen/20 text-xs font-semibold transition-colors">
-                            Exit Admin
-                        </a>
-                        <ThemeToggle />
+                        <Link href="/admin/scheduler" className="text-sm font-medium text-sageGreen hover:text-sageGreen/80 transition-colors bg-sageGreen/10 px-4 py-2 rounded-full border border-sageGreen/20">
+                            Scheduler
+                        </Link>
                     </div>
                 </div>
             </nav>

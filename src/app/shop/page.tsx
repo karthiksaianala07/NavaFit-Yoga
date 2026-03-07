@@ -1,6 +1,6 @@
 import { createClient } from '@/utils/supabase/server'
+import Link from 'next/link'
 import { BRAND_NAME, ROUTES, ADMIN_WHATSAPP_NUMBER } from '@/lib/constants'
-import { ThemeToggle } from '@/components/theme-toggle'
 
 export default async function ShopPage() {
     const supabase = await createClient()
@@ -33,10 +33,9 @@ export default async function ShopPage() {
                         </div>
                     </a>
                     <div className="flex items-center gap-4">
-                        <a href={ROUTES.dashboard} className="bg-sageGreen/10 hover:bg-sageGreen/20 text-sageGreen px-4 py-2 rounded-md transition-colors font-medium">
-                            My Dashboard
-                        </a>
-                        <ThemeToggle />
+                        <Link href={ROUTES.dashboard} className="text-sm font-medium text-sageGreen hover:text-sageGreen/80 transition-colors bg-sageGreen/10 px-4 py-2 rounded-full border border-sageGreen/20">
+                            Dashboard
+                        </Link>
                     </div>
                 </div>
             </nav>
@@ -75,10 +74,10 @@ export default async function ShopPage() {
                                     </div>
                                     <div className="mt-auto pt-4">
                                         {(() => {
-                                            let message = `Hi NavaFit Yoga Studio! I am interested in enrolling in the digital course: *${course.title}* (₹${course.price}).`
+                                            let message = `Hi NavaFit Yoga Studio! I am interested in enrolling in the digital course: * ${course.title}* (₹${course.price}).`
                                             if (user) {
                                                 const nameToUse = profile?.full_name || user.email?.split('@')[0] || 'a student'
-                                                message = `Hi NavaFit Yoga Studio! I am ${nameToUse} (${user.email}). I would like to enroll in the digital course: *${course.title}* (₹${course.price}). Please let me know how to proceed with the payment.`
+                                                message = `Hi NavaFit Yoga Studio! I am ${nameToUse} (${user.email}). I would like to enroll in the digital course: * ${course.title}* (₹${course.price}). Please let me know how to proceed with the payment.`
                                             }
 
                                             const waLink = `https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
@@ -97,9 +96,9 @@ export default async function ShopPage() {
                                                 </a>
                                             )
                                         })()}
-                                    </div>
-                                </div>
-                            </div>
+                                    </div >
+                                </div >
+                            </div >
                         ))
                     ) : (
                         <div className="col-span-full border border-dashed border-foreground/20 rounded-2xl p-12 text-center bg-foreground/5 flex flex-col items-center gap-4">
@@ -112,8 +111,8 @@ export default async function ShopPage() {
                             </div>
                         </div>
                     )}
-                </div>
-            </main>
-        </div>
+                </div >
+            </main >
+        </div >
     )
 }

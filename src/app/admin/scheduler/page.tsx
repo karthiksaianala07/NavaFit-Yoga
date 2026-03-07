@@ -2,7 +2,7 @@ import { createClient } from '@/utils/supabase/server'
 import { redirect } from 'next/navigation'
 import { ROUTES, BRAND_NAME } from '@/lib/constants'
 import { createClassSession } from './actions'
-import { ThemeToggle } from '@/components/theme-toggle'
+import Link from 'next/link'
 
 export default async function AdminSchedulerPage({
     searchParams,
@@ -51,10 +51,9 @@ export default async function AdminSchedulerPage({
                         <span className="text-foreground/40 text-sm ml-2 font-normal hidden sm:inline">Admin Panel</span>
                     </div>
                     <div className="flex items-center gap-4">
-                        <a href={ROUTES.dashboard} className="text-foreground/70 hover:text-foreground text-xs font-medium transition-colors">
-                            Exit Admin
-                        </a>
-                        <ThemeToggle />
+                        <Link href="/admin" className="text-sm font-medium text-foreground/80 hover:text-foreground transition-colors pr-2">
+                            Dashboard
+                        </Link>
                     </div>
                 </div>
             </nav>

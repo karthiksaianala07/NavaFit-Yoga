@@ -1,5 +1,5 @@
 import { BRAND_NAME, ROUTES } from '@/lib/constants'
-import { ThemeToggle } from '@/components/theme-toggle'
+import Link from 'next/link'
 
 export default function Home() {
   return (
@@ -23,13 +23,11 @@ export default function Home() {
             </div>
           </a>
           <div className="flex items-center gap-4">
-            <a href={ROUTES.shop} className="hidden sm:inline-block text-foreground/80 hover:text-sageGreen font-medium transition-colors">
-              Shop Courses
-            </a>
-            <a href={ROUTES.login} className="bg-sageGreen hover:bg-sageGreen/90 text-white px-5 py-2 rounded-md transition-colors font-semibold shadow-sm">
+            <Link href={ROUTES.shop} className="text-sm font-medium text-foreground/80 hover:text-foreground transition-colors mr-2">
+              Pricing
+            </Link> <a href={ROUTES.login} className="bg-sageGreen hover:bg-sageGreen/90 text-white px-5 py-2 rounded-md transition-colors font-semibold shadow-sm">
               Sign In
             </a>
-            <ThemeToggle />
           </div>
         </div>
       </nav>

@@ -1,6 +1,7 @@
 import { createClient } from '@/utils/supabase/server'
 import { redirect } from 'next/navigation'
-import { ROUTES, BRAND_NAME } from '@/lib/constants'
+import Link from 'next/link'
+import { BRAND_NAME, ROUTES } from '@/lib/constants'
 import { updateProfile } from './actions'
 
 export default async function SettingsPage() {
@@ -29,9 +30,9 @@ export default async function SettingsPage() {
                         <img src="/logo.jpeg" alt={BRAND_NAME} className="h-10 w-auto mix-blend-multiply" />
                     </div>
                     <div className="flex items-center gap-4">
-                        <a href={ROUTES.dashboard} className="bg-sageGreen/10 hover:bg-sageGreen/20 text-sageGreen px-4 py-2 rounded-md transition-colors font-medium">
-                            Back to Dashboard
-                        </a>
+                        <Link href={ROUTES.dashboard} className="text-sm font-medium text-sageGreen hover:text-sageGreen/80 transition-colors bg-sageGreen/10 px-4 py-2 rounded-full border border-sageGreen/20">
+                            Dashboard Home
+                        </Link>
                     </div>
                 </div>
             </nav>

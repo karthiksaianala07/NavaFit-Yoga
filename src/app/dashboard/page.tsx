@@ -2,7 +2,6 @@ import { createClient } from '@/utils/supabase/server'
 import { redirect } from 'next/navigation'
 import { signOut } from './actions'
 import { ROUTES, BRAND_NAME } from '@/lib/constants'
-import { ThemeToggle } from '@/components/theme-toggle'
 
 export default async function DashboardPage() {
     const supabase = await createClient()
@@ -100,7 +99,6 @@ export default async function DashboardPage() {
                                 Log out
                             </button>
                         </form>
-                        <ThemeToggle />
                     </div>
                 </div>
             </nav>
