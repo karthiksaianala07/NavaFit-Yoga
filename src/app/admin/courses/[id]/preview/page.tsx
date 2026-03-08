@@ -2,7 +2,7 @@ import { createClient } from '@/utils/supabase/server'
 import { redirect } from 'next/navigation'
 import { ROUTES, BRAND_NAME } from '@/lib/constants'
 
-export default async function AdminCoursePreviewPage({ params }: { params: { id: string } }) {
+export default async function AdminCoursePreviewPage({ params }: { params: Promise<{ id: string }> }) {
     const supabase = await createClient()
 
     const {
@@ -24,7 +24,7 @@ export default async function AdminCoursePreviewPage({ params }: { params: { id:
         return redirect(ROUTES.dashboard)
     }
 
-    const courseId = params.id
+    const { id: courseId } = await params
 
     // Fetch Course Details
     const { data: course } = await supabase
