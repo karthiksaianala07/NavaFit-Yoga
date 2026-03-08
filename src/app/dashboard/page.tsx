@@ -133,7 +133,7 @@ export default async function DashboardPage() {
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                             {enrollments.map((enr, idx) => (
                                 <div key={idx} className="group border border-foreground/10 rounded-xl overflow-hidden hover:border-sageGreen/50 hover:shadow-lg transition-all bg-card text-card-foreground flex flex-col cursor-pointer">
-                                    <div className="h-32 bg-beige/30 flex items-center justify-center border-b border-foreground/5 relative overflow-hidden">
+                                    <div className="h-32 bg-white/30 flex items-center justify-center border-b border-foreground/5 relative overflow-hidden">
                                         <span className="text-4xl font-bold text-sageGreen/20 group-hover:scale-110 transition-transform duration-500">{(enr.courses as any)?.title?.substring(0, 2).toUpperCase()}</span>
                                     </div>
                                     <div className="p-5 flex flex-col gap-4 flex-1">

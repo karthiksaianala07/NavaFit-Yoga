@@ -1,6 +1,6 @@
 export const NAVAFIT_COLORS = {
   sageGreen: '#059669', // Vivid Emerald
-  beige: '#FBBF24',     // Vivid Amber
+  beige: '#FFFFFF',     // White
   lavender: '#8B5CF6',  // Vivid Violet
   white: '#FFFFFF',
 };

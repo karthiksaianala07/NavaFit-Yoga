@@ -65,7 +65,7 @@ export default async function ShopPage() {
                     {courses && courses.length > 0 ? (
                         courses.map(course => (
                             <div key={course.id} className="group border border-foreground/10 rounded-2xl overflow-hidden hover:border-sageGreen/50 hover:shadow-xl transition-all duration-300 bg-card text-card-foreground flex flex-col cursor-pointer relative">
-                                <div className="h-48 bg-beige/40 flex items-center justify-center border-b border-foreground/5 relative overflow-hidden">
+                                <div className="h-48 bg-white/40 flex items-center justify-center border-b border-foreground/5 relative overflow-hidden">
                                     <span className="text-6xl font-bold text-sageGreen/20 group-hover:scale-110 transition-transform duration-500">
                                         {course.title.substring(0, 2).toUpperCase()}
                                     </span>

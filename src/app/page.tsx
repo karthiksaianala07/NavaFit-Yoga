@@ -14,7 +14,7 @@ export default async function Home() {
         className="fixed inset-0 z-[-1] opacity-60 mix-blend-multiply bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: 'url("/background.jpeg")' }}
       />
-      <div className="fixed inset-0 z-[-2] bg-beige/30" /> {/* Slight tint behind */}
+      <div className="fixed inset-0 z-[-2] bg-white/30" /> {/* Slight tint behind */}
 
       {/* Navbar */}
       <nav className="w-full flex justify-center border-b border-foreground/10 h-16 bg-background/70 backdrop-blur-md fixed top-0 z-50 shadow-sm">
@@ -70,7 +70,7 @@ export default async function Home() {
       </section>
 
       {/* About Section */}
-      <section className="py-24 bg-beige/80 backdrop-blur-md px-4 border-t border-b border-white/20">
+      <section className="py-24 bg-white/80 backdrop-blur-md px-4 border-t border-b border-white/20">
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
           <div>
             <h2 className="text-3xl md:text-4xl font-extrabold text-sageGreen mb-6">Our Philosophy</h2>

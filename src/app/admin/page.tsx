@@ -118,7 +118,7 @@ export default async function AdminAnalyticsPage() {
                     </div>
                 </div>
 
-                <section className="bg-beige/20 border border-foreground/10 rounded-2xl p-8 mt-4 text-center">
+                <section className="bg-white/20 border border-foreground/10 rounded-2xl p-8 mt-4 text-center">
                     <h3 className="text-xl font-semibold mb-2">Quick Actions</h3>
                     <p className="text-foreground/60 mb-6">Need to schedule a new class, publish a course, or grant a user access?</p>
                     <div className="flex flex-col sm:flex-row gap-4 items-center justify-center">
