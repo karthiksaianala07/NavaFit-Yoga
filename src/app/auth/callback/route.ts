@@ -20,11 +20,15 @@ export async function GET(request: Request) {
                 redirectTarget = ROUTES.admin;
             }
 
-            const forwardedHost = request.headers.get('x-forwarded-host')
             const isLocalEnv = process.env.NODE_ENV === 'development'
+            const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.RENDER_EXTERNAL_URL
+            const forwardedHost = request.headers.get('x-forwarded-host')
+
+            // Priority: Local Dev -> Explicit Site URL -> Forwarded Host -> Request Origin
             if (isLocalEnv) {
-                // we can be sure that there is no load balancer in between, so no need to watch for X-Forwarded-Host
                 return NextResponse.redirect(`${origin}${redirectTarget}`)
+            } else if (siteUrl) {
+                return NextResponse.redirect(`${siteUrl}${redirectTarget}`)
             } else if (forwardedHost) {
                 return NextResponse.redirect(`https://${forwardedHost}${redirectTarget}`)
             } else {
