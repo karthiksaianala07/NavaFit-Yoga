@@ -67,14 +67,14 @@ export async function issueCertificate(formData: FormData) {
         page.drawImage(bgImage, {
             x: 0, y: 0,
             width: width, height: height,
-            opacity: 0.12 // Light watermark intensity
+            opacity: 0.25 // Increased watermark intensity
         })
 
-        // Background Color Overlay (Beige, partially transparent)
+        // Background Color Overlay (Peach Cream, partially transparent)
         page.drawRectangle({
             x: 0, y: 0, width, height,
-            color: rgb(0.96, 0.95, 0.93),
-            opacity: 0.6 // Blend the image with the beige branding
+            color: rgb(1.0, 0.94, 0.88),
+            opacity: 0.55 // Blend the image with the peach cream branding
         })
 
         // Inner Border (Sage Green)
@@ -82,8 +82,8 @@ export async function issueCertificate(formData: FormData) {
             x: 30, y: 30, width: width - 60, height: height - 60,
             borderColor: rgb(0.51, 0.58, 0.53), // #839488
             borderWidth: 4,
-            color: rgb(0.96, 0.95, 0.93),
-            opacity: 0.2 // Let background image peek through
+            color: rgb(1.0, 0.94, 0.88),
+            opacity: 0.15 // Let background image peek through
         })
         page.drawRectangle({
             x: 38, y: 38, width: width - 76, height: height - 76,
