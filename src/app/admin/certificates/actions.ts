@@ -174,7 +174,6 @@ export async function issueCertificate(formData: FormData) {
 
         // Serialize PDF to Uint8Array
         const pdfBytes = await pdfDoc.save()
-        const pdfBuffer = Buffer.from(pdfBytes)
 
         // --- 3. Upload to Supabase Storage ---
         const fileName = `${studentId}_${course_id}_${Date.now()}.pdf`
@@ -182,7 +181,7 @@ export async function issueCertificate(formData: FormData) {
 
         const { error: uploadError } = await supabase.storage
             .from('certificates-pdf')
-            .upload(filePath, pdfBuffer, {
+            .upload(filePath, pdfBytes, {
                 contentType: 'application/pdf',
                 upsert: true
             })
@@ -210,8 +209,9 @@ export async function issueCertificate(formData: FormData) {
 
         return redirect(`/admin/certificates?message=Certificate successfully generated and issued to ${studentName}!`)
 
-    } catch (err) {
+    } catch (err: any) {
         console.error('PDF Generation Exception:', err);
-        return redirect(`/admin/certificates?message=Internal Error during PDF construction.`)
+        const errMsg = err?.message || String(err);
+        return redirect(`/admin/certificates?message=Internal Error: ${encodeURIComponent(errMsg)}`)
     }
 }
