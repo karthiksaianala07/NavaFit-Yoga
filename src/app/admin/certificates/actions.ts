@@ -4,6 +4,8 @@ import { createClient } from '@/utils/supabase/server'
 import { redirect } from 'next/navigation'
 import { ADMIN_EMAILS } from '@/lib/constants'
 import { PDFDocument, rgb, StandardFonts } from 'pdf-lib'
+import fs from 'fs'
+import path from 'path'
 
 export async function issueCertificate(formData: FormData) {
     const supabase = await createClient()
@@ -51,10 +53,28 @@ export async function issueCertificate(formData: FormData) {
 
         const { width, height } = page.getSize()
 
-        // Background Color (Beige)
+        // Load and embed images
+        const bgImagePath = path.join(process.cwd(), 'public', 'background.jpeg')
+        const logoImagePath = path.join(process.cwd(), 'public', 'Logo.jpeg')
+
+        const bgImageBytes = await fs.promises.readFile(bgImagePath)
+        const logoImageBytes = await fs.promises.readFile(logoImagePath)
+
+        const bgImage = await pdfDoc.embedJpg(bgImageBytes)
+        const logoImage = await pdfDoc.embedJpg(logoImageBytes)
+
+        // Draw the background image to cover the whole A4 page, fading it so it's a watermark
+        page.drawImage(bgImage, {
+            x: 0, y: 0,
+            width: width, height: height,
+            opacity: 0.12 // Light watermark intensity
+        })
+
+        // Background Color Overlay (Beige, partially transparent)
         page.drawRectangle({
             x: 0, y: 0, width, height,
-            color: rgb(0.96, 0.95, 0.93) // #F5F3EC
+            color: rgb(0.96, 0.95, 0.93),
+            opacity: 0.6 // Blend the image with the beige branding
         })
 
         // Inner Border (Sage Green)
@@ -62,7 +82,8 @@ export async function issueCertificate(formData: FormData) {
             x: 30, y: 30, width: width - 60, height: height - 60,
             borderColor: rgb(0.51, 0.58, 0.53), // #839488
             borderWidth: 4,
-            color: rgb(0.96, 0.95, 0.93) // Inside matches background
+            color: rgb(0.96, 0.95, 0.93),
+            opacity: 0.2 // Let background image peek through
         })
         page.drawRectangle({
             x: 38, y: 38, width: width - 76, height: height - 76,
@@ -70,11 +91,21 @@ export async function issueCertificate(formData: FormData) {
             borderWidth: 1
         })
 
-        // Header
+        // Header Logo
+        const logoDims = logoImage.scale(0.12) // Scale down the JPEG logo
+        page.drawImage(logoImage, {
+            x: width / 2 - logoDims.width / 2,
+            y: height - 120, // Positioned at the very top
+            width: logoDims.width,
+            height: logoDims.height,
+            opacity: 0.9
+        })
+
+        // Header Text
         const titleText = 'NAVA FIT YOGA STUDIO'
         page.drawText(titleText, {
             x: width / 2 - fontRomanBold.widthOfTextAtSize(titleText, 28) / 2,
-            y: height - 120,
+            y: height - 155, // Shifted down a bit below the logo
             size: 28,
             font: fontRomanBold,
             color: rgb(0.51, 0.58, 0.53) // Sage Green
@@ -84,7 +115,7 @@ export async function issueCertificate(formData: FormData) {
         const certOfCompletion = 'CERTIFICATE OF COMPLETION'
         page.drawText(certOfCompletion, {
             x: width / 2 - fontHelvetica.widthOfTextAtSize(certOfCompletion, 14) / 2,
-            y: height - 180,
+            y: height - 200, // Shifted down
             size: 14,
             font: fontHelvetica,
             color: rgb(0.3, 0.3, 0.3),
@@ -95,7 +126,7 @@ export async function issueCertificate(formData: FormData) {
         const presentedTo = 'This certification is proudly presented to'
         page.drawText(presentedTo, {
             x: width / 2 - fontRomanItalic.widthOfTextAtSize(presentedTo, 18) / 2,
-            y: height - 250,
+            y: height - 260, // Shifted down
             size: 18,
             font: fontRomanItalic,
             color: rgb(0.4, 0.4, 0.4)
@@ -104,7 +135,7 @@ export async function issueCertificate(formData: FormData) {
         // Student's Name
         page.drawText(studentName, {
             x: width / 2 - fontRomanBold.widthOfTextAtSize(studentName, 42) / 2,
-            y: height - 320,
+            y: height - 325, // Shifted down
             size: 42,
             font: fontRomanBold,
             color: rgb(0.51, 0.58, 0.53)
@@ -112,8 +143,8 @@ export async function issueCertificate(formData: FormData) {
 
         // Divider Line under Name
         page.drawLine({
-            start: { x: width / 2 - 200, y: height - 335 },
-            end: { x: width / 2 + 200, y: height - 335 },
+            start: { x: width / 2 - 200, y: height - 340 },
+            end: { x: width / 2 + 200, y: height - 340 },
             thickness: 1,
             color: rgb(0.8, 0.8, 0.8)
         })
