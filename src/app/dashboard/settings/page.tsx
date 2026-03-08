@@ -2,7 +2,7 @@ import { createClient } from '@/utils/supabase/server'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { BRAND_NAME, ROUTES } from '@/lib/constants'
-import { updateProfile } from './actions'
+import { updateProfile, removeAvatar } from './actions'
 
 export default async function SettingsPage() {
     const supabase = await createClient()
@@ -75,7 +75,17 @@ export default async function SettingsPage() {
                                     accept="image/*"
                                     className="text-sm text-foreground/60 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-sageGreen/10 file:text-sageGreen hover:file:bg-sageGreen/20 transition-all cursor-pointer border border-foreground/10 rounded-lg p-2 w-full"
                                 />
-                                <p className="text-xs text-foreground/40 mt-1">Recommended size: 256x256px. Formats: JPG, PNG, WEBP.</p>
+                                <div className="flex justify-between items-start mt-1">
+                                    <p className="text-xs text-foreground/40">Recommended size: 256x256px. Formats: JPG, PNG, WEBP.</p>
+                                    {profile?.avatar_url && (
+                                        <button
+                                            formAction={removeAvatar}
+                                            className="text-xs font-bold text-red-500 hover:text-red-600 hover:bg-red-50 px-3 py-1.5 rounded-md transition-colors border border-red-100"
+                                        >
+                                            Remove Picture
+                                        </button>
+                                    )}
+                                </div>
                             </div>
                         </div>
 

@@ -71,3 +71,28 @@ export async function updateProfile(formData: FormData) {
     revalidatePath('/dashboard', 'layout')
     redirect('/dashboard/settings?success=true')
 }
+
+export async function removeAvatar() {
+    const supabase = await createClient()
+
+    const {
+        data: { user },
+    } = await supabase.auth.getUser()
+
+    if (!user) {
+        throw new Error('Not authenticated')
+    }
+
+    // Forcefully remove the avatar_url by setting it to null (upsert to handle missing rows)
+    const { error: updateError } = await supabase
+        .from('profiles')
+        .upsert({ id: user.id, avatar_url: null })
+
+    if (updateError) {
+        console.error('Profile update error:', updateError)
+        throw new Error('Failed to remove avatar image.')
+    }
+
+    revalidatePath('/dashboard', 'layout')
+    redirect('/dashboard/settings?success=true')
+}
