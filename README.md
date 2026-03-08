@@ -29,8 +29,9 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Netlify
+## Deploy on Render
 
-The easiest way to deploy your Next.js app is to use [Netlify](https://www.netlify.com/).
+The easiest way to deploy your Next.js app is to use [Render](https://render.com/).
 
-Check out the [Netlify Next.js deployment documentation](https://docs.netlify.com/frameworks/next-js/overview/) for more details.
+Check out the [Render Next.js deployment documentation](https://docs.render.com/deploy-nextjs-app) for more details. 
+This repository includes a `render.yaml` Blueprint file, which allows you to deploy the application completely automatically by connecting your GitHub repository to Render.
