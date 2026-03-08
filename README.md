@@ -29,9 +29,21 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Render
+## Deploy on Render (Free Tier)
 
-The easiest way to deploy your Next.js app is to use [Render](https://render.com/).
+You can easily deploy your Next.js app for free on [Render](https://render.com/) by creating a "Web Service". This does not require any billing details!
 
-Check out the [Render Next.js deployment documentation](https://docs.render.com/deploy-nextjs-app) for more details. 
-This repository includes a `render.yaml` Blueprint file, which allows you to deploy the application completely automatically by connecting your GitHub repository to Render.
+**Deployment Steps:**
+1. Connect your GitHub account to Render.
+2. Click **New +** and select **Web Service**.
+3. Select your GitHub repository for `NavaFit`.
+4. Configure the Web Service:
+   - **Name:** navafit-yoga
+   - **Environment:** Node
+   - **Build Command:** `npm install && npm run build`
+   - **Start Command:** `npm start`
+5. At the bottom, click **Advanced** or **Environment Variables** and add three secrets:
+   - `NODE_VERSION` set to `20`
+   - `NEXT_PUBLIC_SUPABASE_URL` set to your Supabase URL
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY` set to your Supabase Anon Key
+6. Click **Create Web Service**. Render will automatically build and launch your application!
