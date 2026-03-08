@@ -58,6 +58,9 @@ export default async function AdminSchedulerPage({
                         <Link href="/admin/enrollments" className="text-sm font-medium text-foreground/80 hover:text-foreground transition-colors hidden sm:block">
                             Enrollments
                         </Link>
+                        <Link href="/admin/certificates" className="text-sm font-medium text-foreground/80 hover:text-foreground transition-colors hidden sm:block">
+                            Certificates
+                        </Link>
                         <Link href="/admin/courses" className="text-sm font-medium text-foreground/80 hover:text-foreground transition-colors">
                             Courses
                         </Link>

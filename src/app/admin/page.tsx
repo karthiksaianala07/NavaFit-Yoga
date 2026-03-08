@@ -70,6 +70,9 @@ export default async function AdminAnalyticsPage() {
                         <span className="text-foreground/40 text-sm ml-2 font-normal hidden sm:inline">Analytics Panel</span>
                     </div>
                     <div className="flex gap-4 items-center">
+                        <Link href="/admin/certificates" className="text-sm font-medium text-sageGreen hover:text-sageGreen/80 transition-colors bg-sageGreen/10 px-4 py-2 rounded-full border border-sageGreen/20 hidden md:block">
+                            Certificates
+                        </Link>
                         <Link href="/admin/enrollments" className="text-sm font-medium text-sageGreen hover:text-sageGreen/80 transition-colors bg-sageGreen/10 px-4 py-2 rounded-full border border-sageGreen/20 hidden md:block">
                             Enrollments
                         </Link>

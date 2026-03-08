@@ -69,6 +69,9 @@ export default async function AdminEnrollmentsPage({
                         <span className="text-foreground/40 text-sm ml-2 font-normal hidden sm:inline">Admin Panel</span>
                     </div>
                     <div className="flex items-center gap-4">
+                        <Link href="/admin/certificates" className="text-sm font-medium text-foreground/80 hover:text-foreground transition-colors hidden sm:block">
+                            Certificates
+                        </Link>
                         <Link href="/admin" className="text-sm font-medium text-foreground/80 hover:text-foreground transition-colors">
                             Dashboard
                         </Link>
