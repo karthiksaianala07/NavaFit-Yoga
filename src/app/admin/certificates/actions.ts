@@ -37,6 +37,8 @@ export async function issueCertificate(formData: FormData) {
     const { data: course } = await supabase.from('courses').select('title').eq('id', course_id).single()
     const courseName = course?.title || 'Yoga Course'
 
+    let redirectPath = '';
+
     try {
         // --- 2. Programmatically Generate the PDF ---
         const pdfDoc = await PDFDocument.create()
@@ -188,30 +190,34 @@ export async function issueCertificate(formData: FormData) {
 
         if (uploadError) {
             console.error('PDF Upload Error:', uploadError)
-            return redirect(`/admin/certificates?message=Failed to upload certificate to cloud storage.`)
+            redirectPath = `/admin/certificates?message=Failed to upload certificate to cloud storage.`
+        } else {
+            // Get the public URL
+            const { data: { publicUrl } } = supabase.storage
+                .from('certificates-pdf')
+                .getPublicUrl(filePath)
+
+            // --- 4. Database Link via Secure RPC ---
+            const { error: issueError } = await supabase.rpc('admin_issue_certificate', {
+                p_user_id: studentId,
+                p_course_id: course_id,
+                p_certificate_url: publicUrl
+            })
+
+            if (issueError) {
+                redirectPath = `/admin/certificates?message=Failed to link certificate to database: ${encodeURIComponent(issueError.message)}`
+            } else {
+                redirectPath = `/admin/certificates?message=Certificate successfully generated and issued to ${studentName}!`
+            }
         }
-
-        // Get the public URL
-        const { data: { publicUrl } } = supabase.storage
-            .from('certificates-pdf')
-            .getPublicUrl(filePath)
-
-        // --- 4. Database Link via Secure RPC ---
-        const { error: issueError } = await supabase.rpc('admin_issue_certificate', {
-            p_user_id: studentId,
-            p_course_id: course_id,
-            p_certificate_url: publicUrl
-        })
-
-        if (issueError) {
-            return redirect(`/admin/certificates?message=Failed to link certificate to database: ${encodeURIComponent(issueError.message)}`)
-        }
-
-        return redirect(`/admin/certificates?message=Certificate successfully generated and issued to ${studentName}!`)
-
     } catch (err: any) {
         console.error('PDF Generation Exception:', err);
         const errMsg = err?.message || String(err);
-        return redirect(`/admin/certificates?message=Internal Error: ${encodeURIComponent(errMsg)}`)
+        redirectPath = `/admin/certificates?message=Internal Error: ${encodeURIComponent(errMsg)}`
+    }
+
+    // Call redirect OUTSIDE of the try...catch block to prevent NEXT_REDIRECT swallowing
+    if (redirectPath) {
+        redirect(redirectPath);
     }
 }
