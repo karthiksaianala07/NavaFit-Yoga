@@ -28,7 +28,7 @@ export default async function Home() {
           </a>
           <div className="flex items-center gap-4">
             <Link href={ROUTES.shop} className="text-sm font-medium text-foreground/80 hover:text-foreground transition-colors mr-2">
-              Pricing
+              Shop
             </Link>
             {user ? (
               <a href={ROUTES.dashboard} className="bg-sageGreen hover:bg-sageGreen/90 text-white px-5 py-2 rounded-md transition-colors font-semibold shadow-sm">
