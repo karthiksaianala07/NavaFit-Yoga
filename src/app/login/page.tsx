@@ -42,6 +42,7 @@ export default async function LoginPage(props: {
                         <>
                             <button
                                 formAction={loginWithGoogle}
+                                formNoValidate
                                 className="border border-foreground/20 bg-background text-foreground hover:bg-beige/30 transition-colors rounded-md px-4 py-3 mb-6 font-medium text-sm w-full flex items-center justify-center gap-2"
                             >
                                 <svg className="w-5 h-5" viewBox="0 0 24 24">
