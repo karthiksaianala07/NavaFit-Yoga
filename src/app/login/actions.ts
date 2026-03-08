@@ -47,7 +47,8 @@ export async function verifyOTP(formData: FormData) {
 
 export async function loginWithGoogle() {
     const supabase = await createClient()
-    const origin = (await headers()).get('origin')
+    // Explicit environment defaults have precedence over potentially faulty proxy headers
+    const origin = process.env.NEXT_PUBLIC_SITE_URL || process.env.RENDER_EXTERNAL_URL || (await headers()).get('origin')
 
     const { data, error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
