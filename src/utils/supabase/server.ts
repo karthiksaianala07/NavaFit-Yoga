@@ -15,8 +15,10 @@ export async function createClient() {
                 setAll(cookiesToSet) {
                     try {
                         cookiesToSet.forEach(({ name, value, options }) => {
-                            // Enforce Session cookies by stripping out maxAge
-                            const sessionOptions = { ...options, maxAge: undefined }
+                            // Enforce Session cookies by stripping out maxAge and expires
+                            const sessionOptions = { ...options }
+                            delete sessionOptions.maxAge
+                            delete sessionOptions.expires
                             cookieStore.set(name, value, sessionOptions)
                         })
                     } catch {

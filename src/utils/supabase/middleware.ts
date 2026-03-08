@@ -22,7 +22,9 @@ export async function updateSession(request: NextRequest) {
                     })
                     cookiesToSet.forEach(({ name, value, options }) => {
                         // Enforce Session cookies
-                        const sessionOptions = { ...options, maxAge: undefined }
+                        const sessionOptions = { ...options }
+                        delete sessionOptions.maxAge
+                        delete sessionOptions.expires
                         supabaseResponse.cookies.set(name, value, sessionOptions)
                     })
                 },
