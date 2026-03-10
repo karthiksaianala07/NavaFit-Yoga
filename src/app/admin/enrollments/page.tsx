@@ -19,7 +19,13 @@ export default async function AdminEnrollmentsPage({
         return redirect(ROUTES.login)
     }
 
-    if (!user.email || !ADMIN_EMAILS.includes(user.email.toLowerCase())) {
+    let isAdmin = user.email ? ADMIN_EMAILS.includes(user.email.toLowerCase()) : false;
+    if (!isAdmin) {
+        const { data: profile } = await supabase.from('profiles').select('role').eq('id', user.id).single()
+        if (profile?.role === 'admin') isAdmin = true;
+    }
+
+    if (!isAdmin) {
         return redirect(ROUTES.dashboard)
     }
 
@@ -59,24 +65,26 @@ export default async function AdminEnrollmentsPage({
             </a>
 
             <nav className="w-full flex justify-center border-b border-foreground/10 h-16 bg-background/50 backdrop-blur-md sticky top-0 z-10">
-                <div className="w-full max-w-4xl flex justify-between items-center p-3 px-5 text-sm">
-                    <div className="font-bold text-lg text-sageGreen tracking-tight flex items-center gap-2">
+                <div className="w-full max-w-5xl flex justify-between items-center p-3 px-5 text-sm">
+                    <Link href="/admin" className="font-bold text-lg text-sageGreen tracking-tight flex items-center gap-2">
                         <img src="/logo.jpeg" alt={BRAND_NAME} className="h-10 w-auto mix-blend-multiply flex-shrink-0" />
-                        <div className="flex flex-col">
+                        <div className="flex flex-col text-left">
                             <span className="font-extrabold text-xl md:text-2xl text-sageGreen leading-none tracking-tight">NavaFit</span>
                             <span className="font-medium text-[10px] md:text-xs text-foreground/70 leading-none tracking-widest uppercase mt-0.5">Yoga</span>
                         </div>
-                        <span className="text-foreground/40 text-sm ml-2 font-normal hidden sm:inline">Admin Panel</span>
-                    </div>
-                    <div className="flex items-center gap-4">
-                        <Link href="/admin/certificates" className="text-sm font-medium text-foreground/80 hover:text-foreground transition-colors hidden sm:block">
+                    </Link>
+                    <div className="flex gap-2 md:gap-4 items-center">
+                        <Link href="/admin/certificates" className="text-sm font-medium text-sageGreen hover:text-sageGreen/80 transition-colors bg-sageGreen/10 px-3 md:px-4 py-2 rounded-full border border-sageGreen/20">
                             Certificates
                         </Link>
-                        <Link href="/admin" className="text-sm font-medium text-foreground/80 hover:text-foreground transition-colors">
-                            Dashboard
+                        <Link href="/admin/enrollments" className="text-sm font-medium text-sageGreen hover:text-sageGreen/80 transition-colors bg-sageGreen/20 px-3 md:px-4 py-2 rounded-full border border-sageGreen/40">
+                            Enrollments
                         </Link>
-                        <Link href="/admin/courses" className="text-sm font-medium text-foreground/80 hover:text-foreground transition-colors mr-2">
+                        <Link href="/admin/courses" className="text-sm font-medium text-sageGreen hover:text-sageGreen/80 transition-colors bg-sageGreen/10 px-3 md:px-4 py-2 rounded-full border border-sageGreen/20">
                             Courses
+                        </Link>
+                        <Link href="/admin/scheduler" className="text-sm font-medium text-sageGreen hover:text-sageGreen/80 transition-colors bg-sageGreen/10 px-3 md:px-4 py-2 rounded-full border border-sageGreen/20 hidden md:block">
+                            Scheduler
                         </Link>
                     </div>
                 </div>
