@@ -43,7 +43,19 @@ export async function updateSession(request: NextRequest) {
         return NextResponse.redirect(url)
     }
 
-    const isAdmin = user?.email ? ADMIN_EMAILS.includes(user.email.toLowerCase()) : false;
+    let isAdmin = user?.email ? ADMIN_EMAILS.includes(user.email.toLowerCase()) : false;
+
+    // Hardened Fallback: Check database if whitelist fails
+    if (!isAdmin && user) {
+        const { data: profile } = await supabase
+            .from('profiles')
+            .select('role')
+            .eq('id', user.id)
+            .single()
+        if (profile?.role === 'admin') {
+            isAdmin = true
+        }
+    }
 
     // Redirect admins away from user dashboard into admin panel
     if (isAdmin && request.nextUrl.pathname.startsWith(ROUTES.dashboard)) {

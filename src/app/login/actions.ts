@@ -38,7 +38,22 @@ export async function verifyOTP(formData: FormData) {
         return redirect(`${ROUTES.login}?email=${encodeURIComponent(email)}&verify=true&message=${encodeURIComponent(error.message || 'Invalid OTP. Please try again.')}`)
     }
 
+    // Check if user is an admin (Whitelist OR Database Role)
+    let isAdmin = false
     if (ADMIN_EMAILS.includes(email.toLowerCase())) {
+        isAdmin = true
+    } else {
+        const { data: profile } = await supabase
+            .from('profiles')
+            .select('role')
+            .eq('id', (await supabase.auth.getUser()).data.user?.id)
+            .single()
+        if (profile?.role === 'admin') {
+            isAdmin = true
+        }
+    }
+
+    if (isAdmin) {
         return redirect(ROUTES.admin)
     }
 

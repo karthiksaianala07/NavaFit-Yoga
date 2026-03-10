@@ -15,8 +15,22 @@ export async function GET(request: Request) {
         if (!error) {
             let redirectTarget = next;
 
-            // Check if user is an admin
+            // Check if user is an admin (Whitelist OR Database Role)
+            let isAdmin = false
             if (data?.user?.email && ADMIN_EMAILS.includes(data.user.email.toLowerCase())) {
+                isAdmin = true
+            } else if (data?.user?.id) {
+                const { data: profile } = await supabase
+                    .from('profiles')
+                    .select('role')
+                    .eq('id', data.user.id)
+                    .single()
+                if (profile?.role === 'admin') {
+                    isAdmin = true
+                }
+            }
+
+            if (isAdmin) {
                 redirectTarget = ROUTES.admin;
             }
 
