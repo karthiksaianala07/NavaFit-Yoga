@@ -10,6 +10,9 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "NavaFit Yoga",
   description: "Minimalist yoga learning platform",
+  icons: {
+    icon: "/Logo.jpeg",
+  },
 };
 
 export default function RootLayout({
